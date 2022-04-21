@@ -1,37 +1,39 @@
 import { Expense } from "../../models/Expense";
+import ExpenseFilter from "../ExpenseFilter/ExpenseFilter";
 import Card from "../UI/Card";
-import ExpenseItem from "./ExpenseItem";
-import './Expenses.css';
+import "./Expenses.css";
+import { useState } from "react";
+import ExpensesList from "./ExpensesList";
+import ExpensesChart from "./ExpensesChart";
 
 interface ExpenseProps {
-    expenses: Expense[];
+  expenses: Expense[];
 }
 
 const Expenses = (props: ExpenseProps) => {
+  const [selectedYear, setSelectedYear] = useState("2020");
+
+  const FilterChangedHandler = (selectedYear: string) => {
+    setSelectedYear(selectedYear);
+  };
+
+  const filterdExpenses = props.expenses.filter((expense) => {
+    return expense.date.getFullYear().toString() === selectedYear;
+  });
+
 
   return (
-    <Card className="expenses" >
-      <ExpenseItem
-        title={props.expenses[0].title}
-        amount={props.expenses[0].amount}
-        date={props.expenses[0].date}
-      />
-      <ExpenseItem
-        title={props.expenses[1].title}
-        amount={props.expenses[1].amount}
-        date={props.expenses[1].date}
-      />
-      <ExpenseItem
-        title={props.expenses[2].title}
-        amount={props.expenses[2].amount}
-        date={props.expenses[2].date}
-      />
-      <ExpenseItem
-        title={props.expenses[3].title}
-        amount={props.expenses[3].amount}
-        date={props.expenses[3].date}
-      />
-    </Card>
+    <li>
+      <Card className="expenses">
+        <ExpenseFilter
+          selected={selectedYear}
+          onExpenseFilterChanged={FilterChangedHandler}
+        />
+        <ExpensesChart expenses={filterdExpenses} />
+        <ExpensesList expensesArray={filterdExpenses} />
+      </Card>
+    </li>
   );
 };
+
 export default Expenses;

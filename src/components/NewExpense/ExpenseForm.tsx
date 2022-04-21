@@ -1,0 +1,92 @@
+import "./ExpenseForm.css";
+import React, { useState } from "react";
+import { Expense } from "../../models/Expense";
+
+interface ExpenseFormProps {
+    onSaveExpenseData: (enteredExpenseDate: Expense) => void;
+    onCancel: () => void;
+}
+
+const ExpenseForm = (props: ExpenseFormProps) => {
+  const [enteredTitle, setTitle] = useState("");
+  const [enteredAmount, setAmount] = useState("");
+  const [enteredDate, setDate] = useState("");
+
+  const TitleChangedHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setTitle(event.target.value);
+    // setUserInput((prevState) => {
+    //   return {
+    //     ...userInput,
+    //     title: event.target.value,
+    //   };
+    // });
+  };
+
+  const AmountChangedHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(event.target.value);
+  };
+
+  const DateChangedHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setDate(event.target.value);
+  };
+
+  const SubmitHandler = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    
+    const expensedata = {
+        title: enteredTitle,
+        amount: +Number(enteredAmount),
+        date: new Date(enteredDate),
+    };
+
+    props.onSaveExpenseData(expensedata);
+  };
+
+  return (
+    <form onSubmit={SubmitHandler}>
+      <div className="new-expense__controls">
+        <div className="new-expense__control">
+          <label>Title</label>
+          <input
+            type="text"
+            onChange={TitleChangedHandler}
+            value={enteredTitle}
+          />
+        </div>
+      </div>
+
+      <div className="new-expense__controls">
+        <div className="new-expense__control">
+          <label>Amount</label>
+          <input
+            type="number"
+            min="0.01"
+            step="0.01"
+            onChange={AmountChangedHandler}
+            value={enteredAmount}
+          />
+        </div>
+      </div>
+
+      <div className="new-expense__controls">
+        <div className="new-expense__control">
+          <label>Date</label>
+          <input
+            type="date"
+            min="2020.01.01"
+            max="2022.12.31"
+            onChange={DateChangedHandler}
+            value={enteredDate}
+          />
+        </div>
+      </div>
+
+      <div className="new-expense__actions">
+        <button type="button" onClick={props.onCancel}>Cancel</button>
+        <button type="submit">Add Expense</button>
+      </div>
+    </form>
+  );
+};
+
+export default ExpenseForm;
